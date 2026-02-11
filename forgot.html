@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+  <html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forgot Password</title>
+    <link rel="stylesheet" href="signupcss.css">
+    <script src="settings1.js" defer></script> 
+    <style>
+      .brand {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        font-family: 'Fredoka One', cursive;
+        font-size: 28px;
+        color: #111111;
+        font-weight: bold;
+        margin-bottom: 20px;
+        text-shadow: 1px 1px 3px rgba(0,0,0,0.5), 0 0 2px rgba(255,255,255,0.05);
+      }
+      .brand img {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 0px solid #fff;
+      }
+      form {
+        background: #fff;
+        padding: 30px 40px;
+        border-radius: 8px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        width: 100%;
+        max-width: 400px;
+        box-sizing: border-box;
+        text-align: center;
+      }
+      input[type="text"],
+      input[type="email"],
+      input[type="tel"],
+      input[type="password"] {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        box-sizing: border-box;
+        font-size: 16px;
+      }
+      button[type="submit"] {
+        background-color: #2e7d32;
+        color: white;
+        border: none;
+        padding: 12px;
+        width: 100%;
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 16px;
+        font-weight: 600;
+        margin-top: 20px;
+        transition: background-color 0.3s ease;
+      }
+      button[type="submit"]:hover {
+        background-color: #1b5e20;
+      }
+      p {
+        margin-top: 20px;
+        font-size: 14px;
+        color: #666;
+        text-align: left;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="floating-bg"></div>
+    <form id="forgotForm"> 
+      <div class="brand">
+        <img src="logo.jpg" alt="Expense Tracker Logo">
+        Expense Tracker
+      </div>
+      <h2>Forgot Password</h2>
+
+      <label for="email">Enter your Email:</label>
+      <input type="email" id="email" name="email" required>
+
+      <p><strong>Answer your security questions</strong></p>
+
+      <label for="secQ1">1: What was the name of your first school?</label>
+      <input type="text" id="secQ1" name="secQ1" required>
+
+      <label for="secQ2">2: What city were you born in?</label>
+      <input type="text" id="secQ2" name="secQ2" required>
+
+      <label for="newPassword">New Password:</label>
+      <input type="password" id="newPassword" name="newPassword" required>
+
+      <button type="submit">Reset Password</button>
+      <p style="text-align: center; margin-top: 10px;"><a href="login.html" style="color: #4B0082; text-decoration: underline;">Back to Login</a></p>
+    </form>
+  </body>
+  </html>

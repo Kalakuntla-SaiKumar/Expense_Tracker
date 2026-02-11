@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Signup Page</title>
+  <link rel="stylesheet" href="signupcss.css">
+
+  <style>
+    .brand {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-family: 'Fredoka One', cursive;
+      font-size: 28px;
+      color: #111111;
+      font-weight: bold;
+      margin-bottom: 20px;
+      text-shadow: 1px 1px 3px rgba(0,0,0,0.5), 0 0 2px rgba(255,255,255,0.05);
+    }
+    .brand img {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+    form {
+      background: #fff;
+      padding: 30px 40px;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      max-width: 400px;
+      margin: auto;
+      text-align: center;
+    }
+    input, select {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      margin-top: 5px;
+      margin-bottom: 15px;
+    }
+    button {
+      background-color: #2e7d32;
+      color: white;
+      border: none;
+      padding: 12px;
+      width: 100%;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: 600;
+      margin-top: 10px;
+    }
+    button:hover { background-color: #1b5e20; }
+  </style>
+</head>
+
+<body>
+  <div class="floating-bg"></div>
+  <form id="signupForm">
+    <div class="brand">
+      <img src="logo.jpg" alt="Expense Tracker Logo">
+      Expense Tracker
+    </div>
+    <h2>Signup</h2>
+
+    <label for="name">Full Name:</label>
+    <input type="text" id="name" required>
+
+    <label for="email">Email:</label>
+    <input type="email" id="email" required>
+
+    <label for="phone">Phone Number:</label>
+    <input type="tel" id="phone" required>
+
+    <label for="password">Password:</label>
+    <input type="password" id="password" required>
+
+    <label for="confirmPassword">Confirm Password:</label>
+    <input type="password" id="confirmPassword" required>
+
+    <p><strong>Security Questions</strong><br>Used for account recovery.</p>
+
+    <label>1: What was the name of your first school?</label>
+    <input type="text" id="answer1" required>
+
+    <label>2: What city were you born in?</label>
+    <input type="text" id="answer2" required>
+
+    <button type="submit">Create Account</button>
+  </form>
+
+  <script>
+    const baseURL = "http://localhost:4000/api";
+
+    document.getElementById("signupForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const name = document.getElementById("name").value;
+      const email = document.getElementById("email").value;
+      const mobile = document.getElementById("phone").value;
+      const password = document.getElementById("password").value;
+      const confirmPassword = document.getElementById("confirmPassword").value;
+      const answer1 = document.getElementById("answer1").value;
+      const answer2 = document.getElementById("answer2").value;
+
+      if (password !== confirmPassword) {
+        alert("Passwords do not match!");
+        return;
+      }
+      
+      try {
+          const response = await fetch(`${baseURL}/auth/signup`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              name,
+              email,
+              mobile,
+              password,
+              answer1,
+              answer2
+            })
+          });
+
+          const data = await response.json();
+          alert(data.message);
+          if (response.ok) {
+              window.location.href = "login.html";
+          }
+      } catch (err) {
+          console.error(err);
+          alert("Signup failed. Server error.");
+      }
+    });
+  </script>
+</body>
+</html>
